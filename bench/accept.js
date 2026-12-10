@@ -11,6 +11,8 @@ import { browser, profile } from './profile.js';
 import { initial } from './timing.js';
 import { race } from './competition.js';
 import { narrow, office } from './flows.js';
+import { storeRound } from './store-round.js';
+import { cardWindow, CARD_BUDGET_BYTES } from './card-budget.js';
 
 async function run(chrome, assets, operation, small) {
   const store = openJournal(':memory:', () => new Date('2026-12-10T10:00:00.000Z'));
@@ -36,6 +38,7 @@ export async function acceptance() {
     const single = await run(chrome, fullFolder, office, false);
     const mobile = await run(chrome, splitFolder, narrow, true);
     const competition = await run(chrome, splitFolder, race, true);
+    const store = await run(chrome, splitFolder, storeRound, true);
     assert.equal(competition.phases[0].script.files.length, 2);
     const comparison = initial(split, single);
     assert.deepEqual(split.actual, single.actual);
@@ -43,11 +46,16 @@ export async function acceptance() {
     assert.equal(split.phases[0].script.files.length, 1);
     assert.equal(single.coverage.length, 1);
     assert.ok(split.coverage.length >= 6);
-    for (const row of [split, single, mobile, competition]) {
+    const cardBudget = cardWindow(store);
+    assert.ok(cardBudget.transfer <= CARD_BUDGET_BYTES,
+      '田港 24 期比选到两张卡片的脚本+业务实际传输 ' + cardBudget.transfer + ' B 超过 17 KiB');
+    assert.ok(store.actual.clsDetail <= 0.05,
+      '卡片到首个明细稳定的 CLS=' + store.actual.clsDetail);
+    for (const row of [split, single, mobile, competition, store]) {
       assert.equal(row.overflow, false);
       assert.deepEqual(row.errors, []);
     }
-    return { comparison, split, single, mobile, competition, manifest };
+    return { comparison, split, single, mobile, competition, store, cardBudget, manifest };
   } finally {
     await chrome?.close();
     await rm(work, { recursive: true, force: true });

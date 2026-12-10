@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 import { directory } from '../terms/catalog.js';
 import { must } from '../terms/checks.js';
 import { budget, digest } from '../settlement/subsidy.js';
-import { placeHold, resolveHold, verifyDecision } from '../settlement/decisions.js';
+import { placeHold, placeAgreedHold, resolveHold, verifyDecision } from '../settlement/decisions.js';
 
 const schema = `
 CREATE TABLE IF NOT EXISTS ledger (
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS actions (
   result TEXT NOT NULL CHECK(json_valid(result))
 ) STRICT;
 `;
-const actions = { reserve: placeHold, conclude: resolveHold };
+const actions = { reserve: placeHold, 'reserve-agreed': placeAgreedHold, conclude: resolveHold };
 
 function check(state) {
   must(Array.isArray(state.quotes) && Number.isSafeInteger(state.revision) && state.revision >= state.quotes.length,
@@ -62,7 +62,7 @@ export function openJournal(filename, clock = () => new Date()) {
   const save = db.prepare('INSERT INTO actions VALUES(?,?,?)');
   const snapshot = () => JSON.parse(read.get().payload);
 
-  function perform(action, key, data) {
+  function perform(action, key, data, context = {}) {
     must(Object.hasOwn(actions, action), 'action', '不存在这个办理操作', 404);
     must(typeof key === 'string' && /^[\w-]{8,100}$/.test(key), 'key', '办理号格式无效');
     must(data && typeof data === 'object' && !Array.isArray(data), 'body', '提交应为对象');
@@ -76,7 +76,7 @@ export function openJournal(filename, clock = () => new Date()) {
         return { ...JSON.parse(existing.result), replayed: true };
       }
       const state = snapshot();
-      const result = actions[action](state, data, clock().toISOString());
+      const result = actions[action](state, data, clock().toISOString(), context);
       const receipt = { result, revision: ++state.revision, replayed: false };
       check(state);
       update.run(JSON.stringify(state));

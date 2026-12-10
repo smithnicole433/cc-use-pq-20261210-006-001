@@ -1,5 +1,5 @@
 import { int, label, must } from '../terms/checks.js';
-import { digest, quote } from './subsidy.js';
+import { budget, digest, quote } from './subsidy.js';
 
 export function placeHold(state, raw, at) {
   const computed = quote(state, raw.application);
@@ -9,6 +9,45 @@ export function placeHold(state, raw, at) {
     merchant: label(raw.merchant, 42, '门店'), operator: label(raw.operator, 28, '办理人'),
     ...computed, certificate: digest({ stamp: computed.stamp, at, number: state.quotes.length + 1 }),
     outcome: null,
+  };
+  state.quotes.push(held);
+  return held;
+}
+
+/**
+ * 办理“仍能按商户当时同意的条件兑现”的那一份方案。
+ * 凭据逐期固化轮次发出时的金额与贴息依据，不按当前账册重算；
+ * 仅在写事务内校验各年度池仍容纳原约定的年度贴息合计，
+ * 竞争预留若先一步占走额度导致无法兑现，返回 409 且不产生预留。
+ */
+export function placeAgreedHold(state, raw, at, context = {}) {
+  must(raw && typeof raw === 'object' && !Array.isArray(raw), 'body', '提交应为对象');
+  const rounds = context.rounds;
+  must(rounds && typeof rounds.get === 'function', 'round', '比对轮次不可用', 500);
+  const round = rounds.get(raw.round);
+  const slot = Number(raw.slot);
+  must(Number.isInteger(slot) && slot >= 0 && slot < round.quotes.length, 'slot', '请选择要预留的方案', 400);
+  const agreed = round.quotes[slot];
+  const pools = budget(state, agreed.flow.app.county);
+  const yearly = new Map();
+  for (const row of agreed.flow.months) {
+    const year = row.month.slice(0, 4);
+    yearly.set(year, (yearly.get(year) ?? 0) + row.offset);
+  }
+  for (const [year, agreedOffset] of yearly) {
+    const available = pools[year]?.available ?? 0;
+    must(available >= agreedOffset, 'stale',
+      '同县竞争预留已占用该年度贴息，原约定的逐月扣抵条件无法全部兑现，请重新比选后确认', 409,
+      { year, agreed: agreedOffset, available });
+  }
+  const number = state.quotes.length + 1;
+  const held = {
+    id: number, status: 'reserved', at, revision: state.revision + 1,
+    merchant: label(raw.merchant, 42, '门店'), operator: label(raw.operator, 28, '办理人'),
+    ...agreed,
+    certificate: digest({ stamp: agreed.stamp, at, number }),
+    outcome: null,
+    agreement: { round: round.id, slot, basis: 'round-agreed' },
   };
   state.quotes.push(held);
   return held;

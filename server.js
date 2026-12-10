@@ -1,11 +1,13 @@
 import { createServer } from 'node:http';
 import { resolve, extname } from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { directory, county } from './terms/catalog.js';
 import { Fault, int, must } from './terms/checks.js';
 import { quote, competingQuotes } from './settlement/subsidy.js';
 import { atNumber, list } from './settlement/decisions.js';
+import { RoundBook } from './settlement/rounds.js';
 import { openJournal } from './journal/store.js';
 import { budgetCheck, projectCash } from './settlement/statistics.js';
 import { movements } from './settlement/calendar.js';
@@ -14,10 +16,32 @@ import { details, chart, statement } from './journal/statement.js';
 
 const json = 'application/json';
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
-function send(response, code, media, payload, cache = 'no-store') {
-  response.writeHead(code, { 'Content-Type': media + '; charset=utf-8',
-    'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' });
-  response.end(media === json ? JSON.stringify(payload) : payload);
+const compressible = new Set([json, 'text/css', 'text/javascript']);
+
+function encodeBody(payload, media, acceptEncoding) {
+  const body = Buffer.isBuffer(payload) ? payload : Buffer.from(String(payload));
+  if (body.length < 256 || !compressible.has(media)) return { body, encoding: null, vary: false };
+  const accepted = acceptEncoding ?? '';
+  if (accepted.includes('br')) {
+    return { body: brotliCompressSync(body), encoding: 'br', vary: true };
+  }
+  if (accepted.includes('gzip')) {
+    return { body: gzipSync(body), encoding: 'gzip', vary: true };
+  }
+  return { body, encoding: null, vary: false };
+}
+
+function send(response, code, media, payload, cache = 'no-store', request) {
+  const raw = media === json && typeof payload !== 'string' && !Buffer.isBuffer(payload)
+    ? JSON.stringify(payload) : payload;
+  const encoded = encodeBody(raw, media, request?.headers?.['accept-encoding']);
+  const headers = { 'Content-Type': media + '; charset=utf-8',
+    'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff',
+    'Content-Length': encoded.body.length };
+  if (encoded.encoding) headers['Content-Encoding'] = encoded.encoding;
+  if (encoded.vary) headers.Vary = 'Accept-Encoding';
+  response.writeHead(code, headers);
+  response.end(encoded.body);
 }
 
 async function input(request) {
@@ -45,7 +69,7 @@ function windowNumber(value, fallback, minimum, maximum) {
   return int(Number(value), minimum, maximum, '分页数字');
 }
 
-function queries(journal, url, response) {
+function queries(journal, url, response, request) {
   const path = url.pathname.slice(5);
   const args = url.searchParams;
   if (path === 'directory') return directory();
@@ -60,7 +84,7 @@ function queries(journal, url, response) {
     }
     const report = movements(state, region, year, 0, Number.MAX_SAFE_INTEGER);
     response.setHeader('Content-Disposition', 'attachment; filename="' + region + '-' + year + '.csv"');
-    send(response, 200, 'text/csv', movementExport(report));
+    send(response, 200, 'text/csv', movementExport(report), 'no-store', request);
     return null;
   }
   if (path === 'list') {
@@ -80,18 +104,22 @@ function queries(journal, url, response) {
     return details(row, year);
   }
   response.setHeader('Content-Disposition', 'attachment; filename="quote-' + row.id + '.csv"');
-  send(response, 200, 'text/csv', statement(row));
+  send(response, 200, 'text/csv', statement(row), 'no-store', request);
   return null;
 }
 
-async function write(journal, request, response, path) {
+async function write(journal, request, response, path, rounds) {
   must(request.method === 'POST', 'method', '暂不支持此方法', 405);
   const payload = await input(request);
-  if (path === '/api/liquidity') return send(response, 200, json, projectCash(journal.snapshot(), payload));
-  if (path === '/api/compare') return send(response, 200, json, competingQuotes(journal.snapshot(), payload));
-  if (path === '/api/preview') return send(response, 200, json, quote(journal.snapshot(), payload));
-  const result = journal.perform(path.slice(5), payload.request, payload.data);
-  send(response, result.replayed ? 200 : 201, json, result);
+  if (path === '/api/liquidity') return send(response, 200, json, projectCash(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/compare') return send(response, 200, json, competingQuotes(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/preview') return send(response, 200, json, quote(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/round') return send(response, 200, json, rounds.open(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/round-detail') return send(response, 200, json, rounds.detail(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/round-check') return send(response, 200, json, rounds.check(journal.snapshot(), payload), 'no-store', request);
+  if (path === '/api/round-cash') return send(response, 200, json, rounds.cash(journal.snapshot(), payload), 'no-store', request);
+  const result = journal.perform(path.slice(5), payload.request, payload.data, { rounds });
+  send(response, result.replayed ? 200 : 201, json, result, 'no-store', request);
 }
 
 async function asset(root, request, response, path) {
@@ -104,23 +132,25 @@ async function asset(root, request, response, path) {
     throw error;
   });
   send(response, 200, types[extname(key)], file, key.startsWith('assets/') ?
-    'public, max-age=31536000, immutable' : 'no-cache');
+    'public, max-age=31536000, immutable' : 'no-cache', request);
 }
 
 export function server(reg, root) {
+  const rounds = new RoundBook();
   return createServer(async (request, response) => {
     try {
       const url = new URL(request.url, 'http://localhost');
       if (!url.pathname.startsWith('/api/')) return await asset(root, request, response, url.pathname);
-      if (request.method !== 'GET') return await write(reg, request, response, url.pathname);
-      const result = queries(reg, url, response);
-      if (result !== null) send(response, 200, json, result);
+      if (request.method !== 'GET') return await write(reg, request, response, url.pathname, rounds);
+      const result = queries(reg, url, response, request);
+      if (result !== null) send(response, 200, json, result, 'no-store', request);
     } catch (error) {
       if (error instanceof Fault) {
-        send(response, error.status, json, { code: error.code, message: error.message, detail: error.detail });
+        send(response, error.status, json, { code: error.code, message: error.message, detail: error.detail },
+          'no-store', request);
       } else {
         console.error(error);
-        send(response, 500, json, { code: 'server', message: '测算台暂时无法办理' });
+        send(response, 500, json, { code: 'server', message: '测算台暂时无法办理' }, 'no-store', request);
       }
     }
   });

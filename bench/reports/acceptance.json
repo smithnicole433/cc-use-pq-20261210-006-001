@@ -1,0 +1,1936 @@
+{
+  "comparison": {
+    "split": 2194,
+    "single": 9814,
+    "saved": 7620,
+    "percent": 77.6
+  },
+  "split": {
+    "chromium": "141.0.7390.37",
+    "narrow": false,
+    "actual": {
+      "seal": "8418d882ac5fbab2feb7013322db93d7f9a1543a1f2d365693b538fbb366edfa",
+      "offer": 131040,
+      "visual": "d4ab6f373b15667c84e061553333de08160a0848446733c2776fa52dbc9e666b",
+      "month": "2028-01",
+      "movement": [
+        "reserved",
+        "reserved",
+        "cancelled",
+        "confirmed"
+      ],
+      "firstCSV": "c47d2c4652c8fc2f215a13e88397d3ae9fbeffd348df22261e626e533b3f6e0b",
+      "movementsCSV": "3589428fd5b4d01ba0dc2c94b0939ccd784755f099c88eed8483398289a6d274"
+    },
+    "errors": [],
+    "phases": [
+      {
+        "name": "home",
+        "elapsed": 76,
+        "script": {
+          "bytes": 2194,
+          "transfer": 2494,
+          "files": [
+            {
+              "path": "/assets/main-c5273c21.js",
+              "started": 10,
+              "ended": 25,
+              "body": 2194,
+              "transfer": 2494
+            }
+          ]
+        },
+        "business": {
+          "bytes": 180,
+          "transfer": 480,
+          "files": [
+            {
+              "path": "/api/pools",
+              "started": 33,
+              "ended": 37,
+              "body": 180,
+              "transfer": 480
+            }
+          ]
+        }
+      },
+      {
+        "name": "estimate",
+        "elapsed": 76,
+        "script": {
+          "bytes": 4473,
+          "transfer": 4773,
+          "files": [
+            {
+              "path": "/assets/estimate-1240308d.js",
+              "started": 111,
+              "ended": 131,
+              "body": 4473,
+              "transfer": 4773
+            }
+          ]
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 133,
+              "ended": 137,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "reserve-primary",
+        "elapsed": 227,
+        "script": {
+          "bytes": 1276,
+          "transfer": 1576,
+          "files": [
+            {
+              "path": "/assets/history-02f2959e.js",
+              "started": 356,
+              "ended": 362,
+              "body": 1276,
+              "transfer": 1576
+            }
+          ]
+        },
+        "business": {
+          "bytes": 2787,
+          "transfer": 3987,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 193,
+              "ended": 199,
+              "body": 544,
+              "transfer": 844
+            },
+            {
+              "path": "/api/liquidity",
+              "started": 258,
+              "ended": 267,
+              "body": 955,
+              "transfer": 1255
+            },
+            {
+              "path": "/api/reserve",
+              "started": 343,
+              "ended": 349,
+              "body": 666,
+              "transfer": 966
+            },
+            {
+              "path": "/api/statement",
+              "started": 363,
+              "ended": 368,
+              "body": 622,
+              "transfer": 922
+            }
+          ]
+        }
+      },
+      {
+        "name": "release-alternative",
+        "elapsed": 333,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 3581,
+          "transfer": 5381,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 456,
+              "ended": 460,
+              "body": 406,
+              "transfer": 706
+            },
+            {
+              "path": "/api/round",
+              "started": 510,
+              "ended": 515,
+              "body": 540,
+              "transfer": 840
+            },
+            {
+              "path": "/api/reserve",
+              "started": 591,
+              "ended": 597,
+              "body": 669,
+              "transfer": 969
+            },
+            {
+              "path": "/api/statement",
+              "started": 608,
+              "ended": 613,
+              "body": 613,
+              "transfer": 913
+            },
+            {
+              "path": "/api/conclude",
+              "started": 677,
+              "ended": 684,
+              "body": 703,
+              "transfer": 1003
+            },
+            {
+              "path": "/api/statement",
+              "started": 690,
+              "ended": 695,
+              "body": 650,
+              "transfer": 950
+            }
+          ]
+        }
+      },
+      {
+        "name": "records",
+        "elapsed": 60,
+        "script": {
+          "bytes": 647,
+          "transfer": 947,
+          "files": [
+            {
+              "path": "/assets/register-9d4f8e32.js",
+              "started": 741,
+              "ended": 745,
+              "body": 647,
+              "transfer": 947
+            }
+          ]
+        },
+        "business": {
+          "bytes": 602,
+          "transfer": 1202,
+          "files": [
+            {
+              "path": "/api/list",
+              "started": 757,
+              "ended": 760,
+              "body": 196,
+              "transfer": 496
+            },
+            {
+              "path": "/api/directory",
+              "started": 757,
+              "ended": 761,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "confirmed",
+        "elapsed": 178,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 1964,
+          "transfer": 2864,
+          "files": [
+            {
+              "path": "/api/statement",
+              "started": 821,
+              "ended": 826,
+              "body": 622,
+              "transfer": 922
+            },
+            {
+              "path": "/api/conclude",
+              "started": 874,
+              "ended": 880,
+              "body": 693,
+              "transfer": 993
+            },
+            {
+              "path": "/api/statement",
+              "started": 890,
+              "ended": 894,
+              "body": 649,
+              "transfer": 949
+            }
+          ]
+        }
+      },
+      {
+        "name": "chart",
+        "elapsed": 58,
+        "script": {
+          "bytes": 1127,
+          "transfer": 1427,
+          "files": [
+            {
+              "path": "/assets/chart-828b43bf.js",
+              "started": 976,
+              "ended": 981,
+              "body": 1127,
+              "transfer": 1427
+            }
+          ]
+        },
+        "business": {
+          "bytes": 199,
+          "transfer": 499,
+          "files": [
+            {
+              "path": "/api/chart",
+              "started": 989,
+              "ended": 992,
+              "body": 199,
+              "transfer": 499
+            }
+          ]
+        }
+      },
+      {
+        "name": "point-evidence",
+        "elapsed": 76,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 625,
+          "transfer": 925,
+          "files": [
+            {
+              "path": "/api/statement",
+              "started": 1071,
+              "ended": 1075,
+              "body": 625,
+              "transfer": 925
+            }
+          ]
+        }
+      },
+      {
+        "name": "treasury",
+        "elapsed": 119,
+        "script": {
+          "bytes": 967,
+          "transfer": 1267,
+          "files": [
+            {
+              "path": "/assets/treasury-1660325f.js",
+              "started": 1173,
+              "ended": 1178,
+              "body": 967,
+              "transfer": 1267
+            }
+          ]
+        },
+        "business": {
+          "bytes": 889,
+          "transfer": 1789,
+          "files": [
+            {
+              "path": "/api/pools",
+              "started": 1123,
+              "ended": 1126,
+              "body": 212,
+              "transfer": 512
+            },
+            {
+              "path": "/api/directory",
+              "started": 1188,
+              "ended": 1193,
+              "body": 406,
+              "transfer": 706
+            },
+            {
+              "path": "/api/movements",
+              "started": 1193,
+              "ended": 1197,
+              "body": 271,
+              "transfer": 571
+            }
+          ]
+        }
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/assets/main-c5273c21.js",
+        "first": "home",
+        "bytes": 2194
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "first": "estimate",
+        "bytes": 4473
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "first": "reserve-primary",
+        "bytes": 1276
+      },
+      {
+        "path": "/assets/register-9d4f8e32.js",
+        "first": "records",
+        "bytes": 647
+      },
+      {
+        "path": "/assets/chart-828b43bf.js",
+        "first": "chart",
+        "bytes": 1127
+      },
+      {
+        "path": "/assets/treasury-1660325f.js",
+        "first": "treasury",
+        "bytes": 967
+      }
+    ],
+    "marks": [
+      [
+        "home:ready",
+        45.29999998211861
+      ],
+      [
+        "estimate:ready",
+        140.5
+      ],
+      [
+        "quote:compared",
+        206.2999999821186
+      ],
+      [
+        "history:ready",
+        369
+      ],
+      [
+        "estimate:ready",
+        460.40000000596046
+      ],
+      [
+        "quote:compared",
+        523.7999999821186
+      ],
+      [
+        "history:ready",
+        613.9000000059605
+      ],
+      [
+        "history:ready",
+        695.4000000059605
+      ],
+      [
+        "records:ready",
+        761.5999999940395
+      ],
+      [
+        "history:ready",
+        827.1999999880791
+      ],
+      [
+        "history:ready",
+        895.4000000059605
+      ],
+      [
+        "month:painted",
+        995.0999999940395
+      ],
+      [
+        "chart:ready",
+        995.1999999880791
+      ],
+      [
+        "month:painted",
+        1010.5
+      ],
+      [
+        "history:ready",
+        1075.2999999821186
+      ],
+      [
+        "home:ready",
+        1138.5
+      ],
+      [
+        "treasury:ready",
+        1197.7999999821186
+      ]
+    ],
+    "overflow": false,
+    "cls": 0,
+    "coverage": [
+      {
+        "path": "/assets/chart-828b43bf.js",
+        "functions": 10,
+        "executed": 10
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "functions": 28,
+        "executed": 19
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "functions": 9,
+        "executed": 9
+      },
+      {
+        "path": "/assets/main-c5273c21.js",
+        "functions": 34,
+        "executed": 33
+      },
+      {
+        "path": "/assets/register-9d4f8e32.js",
+        "functions": 5,
+        "executed": 4
+      },
+      {
+        "path": "/assets/treasury-1660325f.js",
+        "functions": 7,
+        "executed": 6
+      }
+    ],
+    "runtime": {
+      "LayoutDuration": 0.058303,
+      "ScriptDuration": 0.018217,
+      "TaskDuration": 0.341678,
+      "JSHeapUsedSize": 5519940
+    }
+  },
+  "single": {
+    "chromium": "141.0.7390.37",
+    "narrow": false,
+    "actual": {
+      "seal": "8418d882ac5fbab2feb7013322db93d7f9a1543a1f2d365693b538fbb366edfa",
+      "offer": 131040,
+      "visual": "d4ab6f373b15667c84e061553333de08160a0848446733c2776fa52dbc9e666b",
+      "month": "2028-01",
+      "movement": [
+        "reserved",
+        "reserved",
+        "cancelled",
+        "confirmed"
+      ],
+      "firstCSV": "c47d2c4652c8fc2f215a13e88397d3ae9fbeffd348df22261e626e533b3f6e0b",
+      "movementsCSV": "3589428fd5b4d01ba0dc2c94b0939ccd784755f099c88eed8483398289a6d274"
+    },
+    "errors": [],
+    "phases": [
+      {
+        "name": "home",
+        "elapsed": 67,
+        "script": {
+          "bytes": 9814,
+          "transfer": 10114,
+          "files": [
+            {
+              "path": "/assets/main-b158b2eb.js",
+              "started": 4,
+              "ended": 36,
+              "body": 9814,
+              "transfer": 10114
+            }
+          ]
+        },
+        "business": {
+          "bytes": 180,
+          "transfer": 480,
+          "files": [
+            {
+              "path": "/api/pools",
+              "started": 44,
+              "ended": 47,
+              "body": 180,
+              "transfer": 480
+            }
+          ]
+        }
+      },
+      {
+        "name": "estimate",
+        "elapsed": 51,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 92,
+              "ended": 95,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "reserve-primary",
+        "elapsed": 210,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 2788,
+          "transfer": 3988,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 162,
+              "ended": 165,
+              "body": 545,
+              "transfer": 845
+            },
+            {
+              "path": "/api/liquidity",
+              "started": 226,
+              "ended": 233,
+              "body": 955,
+              "transfer": 1255
+            },
+            {
+              "path": "/api/reserve",
+              "started": 293,
+              "ended": 297,
+              "body": 666,
+              "transfer": 966
+            },
+            {
+              "path": "/api/statement",
+              "started": 309,
+              "ended": 313,
+              "body": 622,
+              "transfer": 922
+            }
+          ]
+        }
+      },
+      {
+        "name": "release-alternative",
+        "elapsed": 297,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 3572,
+          "transfer": 5372,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 393,
+              "ended": 396,
+              "body": 406,
+              "transfer": 706
+            },
+            {
+              "path": "/api/round",
+              "started": 461,
+              "ended": 464,
+              "body": 531,
+              "transfer": 831
+            },
+            {
+              "path": "/api/reserve",
+              "started": 525,
+              "ended": 529,
+              "body": 669,
+              "transfer": 969
+            },
+            {
+              "path": "/api/statement",
+              "started": 543,
+              "ended": 548,
+              "body": 613,
+              "transfer": 913
+            },
+            {
+              "path": "/api/conclude",
+              "started": 593,
+              "ended": 598,
+              "body": 703,
+              "transfer": 1003
+            },
+            {
+              "path": "/api/statement",
+              "started": 607,
+              "ended": 612,
+              "body": 650,
+              "transfer": 950
+            }
+          ]
+        }
+      },
+      {
+        "name": "records",
+        "elapsed": 62,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 602,
+          "transfer": 1202,
+          "files": [
+            {
+              "path": "/api/list",
+              "started": 659,
+              "ended": 662,
+              "body": 196,
+              "transfer": 496
+            },
+            {
+              "path": "/api/directory",
+              "started": 660,
+              "ended": 663,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "confirmed",
+        "elapsed": 181,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 1964,
+          "transfer": 2864,
+          "files": [
+            {
+              "path": "/api/statement",
+              "started": 728,
+              "ended": 733,
+              "body": 622,
+              "transfer": 922
+            },
+            {
+              "path": "/api/conclude",
+              "started": 794,
+              "ended": 799,
+              "body": 693,
+              "transfer": 993
+            },
+            {
+              "path": "/api/statement",
+              "started": 807,
+              "ended": 812,
+              "body": 649,
+              "transfer": 949
+            }
+          ]
+        }
+      },
+      {
+        "name": "chart",
+        "elapsed": 63,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 199,
+          "transfer": 499,
+          "files": [
+            {
+              "path": "/api/chart",
+              "started": 896,
+              "ended": 900,
+              "body": 199,
+              "transfer": 499
+            }
+          ]
+        }
+      },
+      {
+        "name": "point-evidence",
+        "elapsed": 79,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 625,
+          "transfer": 925,
+          "files": [
+            {
+              "path": "/api/statement",
+              "started": 978,
+              "ended": 983,
+              "body": 625,
+              "transfer": 925
+            }
+          ]
+        }
+      },
+      {
+        "name": "treasury",
+        "elapsed": 133,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 889,
+          "transfer": 1789,
+          "files": [
+            {
+              "path": "/api/pools",
+              "started": 1043,
+              "ended": 1048,
+              "body": 212,
+              "transfer": 512
+            },
+            {
+              "path": "/api/directory",
+              "started": 1113,
+              "ended": 1118,
+              "body": 406,
+              "transfer": 706
+            },
+            {
+              "path": "/api/movements",
+              "started": 1124,
+              "ended": 1128,
+              "body": 271,
+              "transfer": 571
+            }
+          ]
+        }
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/assets/main-b158b2eb.js",
+        "first": "home",
+        "bytes": 9814
+      }
+    ],
+    "marks": [
+      [
+        "home:ready",
+        48.20000001788139
+      ],
+      [
+        "estimate:ready",
+        109.90000000596046
+      ],
+      [
+        "quote:compared",
+        174.90000000596046
+      ],
+      [
+        "history:ready",
+        314.09999999403954
+      ],
+      [
+        "estimate:ready",
+        407.5
+      ],
+      [
+        "quote:compared",
+        473.59999999403954
+      ],
+      [
+        "history:ready",
+        548.3000000119209
+      ],
+      [
+        "history:ready",
+        612.3000000119209
+      ],
+      [
+        "records:ready",
+        674.7000000178814
+      ],
+      [
+        "history:ready",
+        741.4000000059605
+      ],
+      [
+        "history:ready",
+        812.2000000178814
+      ],
+      [
+        "month:painted",
+        916.2000000178814
+      ],
+      [
+        "chart:ready",
+        916.5999999940395
+      ],
+      [
+        "month:painted",
+        937.5999999940395
+      ],
+      [
+        "history:ready",
+        990.9000000059605
+      ],
+      [
+        "home:ready",
+        1057.7000000178814
+      ],
+      [
+        "treasury:ready",
+        1128.9000000059605
+      ]
+    ],
+    "overflow": false,
+    "cls": 0,
+    "coverage": [
+      {
+        "path": "/assets/main-b158b2eb.js",
+        "functions": 97,
+        "executed": 81
+      }
+    ],
+    "runtime": {
+      "LayoutDuration": 0.04412,
+      "ScriptDuration": 0.016622,
+      "TaskDuration": 0.29052,
+      "JSHeapUsedSize": 6793008
+    }
+  },
+  "mobile": {
+    "chromium": "141.0.7390.37",
+    "narrow": true,
+    "actual": {
+      "offset": 46800,
+      "ready": true
+    },
+    "errors": [],
+    "phases": [
+      {
+        "name": "estimate",
+        "elapsed": 389,
+        "script": {
+          "bytes": 6667,
+          "transfer": 7267,
+          "files": [
+            {
+              "path": "/assets/main-c5273c21.js",
+              "started": 67,
+              "ended": 132,
+              "body": 2194,
+              "transfer": 2494
+            },
+            {
+              "path": "/assets/estimate-1240308d.js",
+              "started": 158,
+              "ended": 222,
+              "body": 4473,
+              "transfer": 4773
+            }
+          ]
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 226,
+              "ended": 283,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "eligible",
+        "elapsed": 619,
+        "script": {
+          "bytes": 2249,
+          "transfer": 2549,
+          "files": [
+            {
+              "path": "/assets/plan-detail-ab36a7d2.js",
+              "started": 573,
+              "ended": 634,
+              "body": 2249,
+              "transfer": 2549
+            }
+          ]
+        },
+        "business": {
+          "bytes": 2385,
+          "transfer": 3585,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 439,
+              "ended": 501,
+              "body": 508,
+              "transfer": 808
+            },
+            {
+              "path": "/api/round-detail",
+              "started": 641,
+              "ended": 705,
+              "body": 649,
+              "transfer": 949
+            },
+            {
+              "path": "/api/round",
+              "started": 820,
+              "ended": 883,
+              "body": 537,
+              "transfer": 837
+            },
+            {
+              "path": "/api/round-detail",
+              "started": 933,
+              "ended": 990,
+              "body": 691,
+              "transfer": 991
+            }
+          ]
+        }
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/assets/main-c5273c21.js",
+        "first": "estimate",
+        "bytes": 2194
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "first": "estimate",
+        "bytes": 4473
+      },
+      {
+        "path": "/assets/plan-detail-ab36a7d2.js",
+        "first": "eligible",
+        "bytes": 2249
+      }
+    ],
+    "marks": [
+      [
+        "estimate:ready",
+        288.40000000596046
+      ],
+      [
+        "quote:compared",
+        504.80000001192093
+      ],
+      [
+        "plan-detail:stable",
+        709.4000000059605
+      ],
+      [
+        "quote:compared",
+        884.5
+      ],
+      [
+        "plan-detail:stable",
+        992.5
+      ]
+    ],
+    "overflow": false,
+    "cls": 0,
+    "coverage": [
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "functions": 28,
+        "executed": 18
+      },
+      {
+        "path": "/assets/main-c5273c21.js",
+        "functions": 32,
+        "executed": 22
+      },
+      {
+        "path": "/assets/plan-detail-ab36a7d2.js",
+        "functions": 11,
+        "executed": 7
+      }
+    ],
+    "runtime": {
+      "LayoutDuration": 0.07357,
+      "ScriptDuration": 0.021946,
+      "TaskDuration": 0.315063,
+      "JSHeapUsedSize": 3520516
+    }
+  },
+  "competition": {
+    "chromium": "141.0.7390.37",
+    "narrow": true,
+    "actual": {
+      "first": 1,
+      "balance": 1132920,
+      "assigned": "ade3af7109c1a30b628aba3cb0a0f1589fb09c219324c6c3756f3f683354dfe3"
+    },
+    "errors": [],
+    "phases": [
+      {
+        "name": "open-estimate",
+        "elapsed": 387,
+        "script": {
+          "bytes": 6667,
+          "transfer": 7267,
+          "files": [
+            {
+              "path": "/assets/main-c5273c21.js",
+              "started": 65,
+              "ended": 127,
+              "body": 2194,
+              "transfer": 2494
+            },
+            {
+              "path": "/assets/estimate-1240308d.js",
+              "started": 153,
+              "ended": 215,
+              "body": 4473,
+              "transfer": 4773
+            }
+          ]
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 218,
+              "ended": 274,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "denied-preview",
+        "elapsed": 314,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 622,
+          "transfer": 1222,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 438,
+              "ended": 500,
+              "body": 545,
+              "transfer": 845
+            },
+            {
+              "path": "/api/reserve",
+              "started": 606,
+              "ended": 669,
+              "body": 77,
+              "transfer": 377
+            }
+          ]
+        }
+      },
+      {
+        "name": "new-reserve",
+        "elapsed": 377,
+        "script": {
+          "bytes": 1276,
+          "transfer": 1576,
+          "files": [
+            {
+              "path": "/assets/history-02f2959e.js",
+              "started": 936,
+              "ended": 994,
+              "body": 1276,
+              "transfer": 1576
+            }
+          ]
+        },
+        "business": {
+          "bytes": 1832,
+          "transfer": 2732,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 722,
+              "ended": 784,
+              "body": 540,
+              "transfer": 840
+            },
+            {
+              "path": "/api/reserve",
+              "started": 871,
+              "ended": 932,
+              "body": 677,
+              "transfer": 977
+            },
+            {
+              "path": "/api/statement",
+              "started": 996,
+              "ended": 1053,
+              "body": 615,
+              "transfer": 915
+            }
+          ]
+        }
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/assets/main-c5273c21.js",
+        "first": "open-estimate",
+        "bytes": 2194
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "first": "open-estimate",
+        "bytes": 4473
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "first": "new-reserve",
+        "bytes": 1276
+      }
+    ],
+    "marks": [
+      [
+        "estimate:ready",
+        278.5
+      ],
+      [
+        "quote:compared",
+        504.7999999821186
+      ],
+      [
+        "quote:compared",
+        786
+      ],
+      [
+        "history:ready",
+        1056.199999988079
+      ]
+    ],
+    "overflow": false,
+    "cls": 0,
+    "coverage": [
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "functions": 26,
+        "executed": 14
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "functions": 9,
+        "executed": 8
+      },
+      {
+        "path": "/assets/main-c5273c21.js",
+        "functions": 32,
+        "executed": 26
+      }
+    ],
+    "runtime": {
+      "LayoutDuration": 0.075696,
+      "ScriptDuration": 0.021812,
+      "TaskDuration": 0.326198,
+      "JSHeapUsedSize": 3612280
+    }
+  },
+  "store": {
+    "chromium": "141.0.7390.37",
+    "narrow": true,
+    "actual": {
+      "county": "field",
+      "term": 24,
+      "amountYuan": 120000,
+      "roundId": "rnd-b45decc89baa4cb5bf12c2e67adbfbe7",
+      "renewedRound": "rnd-e4dccf9794254b47a7ab69c2bf4928e3",
+      "cards": {
+        "primary": {
+          "offset": 194040,
+          "cost": 495960,
+          "tight": "2027-11",
+          "cheaper": 1
+        },
+        "alternative": {
+          "offset": 203832,
+          "cost": 602124,
+          "tight": "2028-10",
+          "cheaper": 0
+        }
+      },
+      "clsDetail": 0,
+      "clsEntries": 0,
+      "clsRecent": 0,
+      "competitor": {
+        "id": 1,
+        "offset": 105105
+      },
+      "change": {
+        "month": "2029-04",
+        "agreedOffset": 8269,
+        "currentOffset": 2377
+      },
+      "agreedReserve": {
+        "id": 2,
+        "certificate": "2732dec9b536ce4d3253d5d6cc2dfefe554dedb4fbeae5f890c54b9081bad5bc",
+        "monthsPreserved": true
+      },
+      "renewedReserve": {
+        "id": 3,
+        "offset": 77335,
+        "year2029": 1380
+      },
+      "fieldPools": {
+        "2027": {
+          "reserved": 81480,
+          "available": 168520
+        },
+        "2028": {
+          "reserved": 205000,
+          "available": 0
+        },
+        "2029": {
+          "reserved": 90000,
+          "available": 0
+        }
+      }
+    },
+    "errors": [],
+    "phases": [
+      {
+        "name": "cold-open",
+        "elapsed": 378,
+        "script": {
+          "bytes": 6667,
+          "transfer": 7267,
+          "files": [
+            {
+              "path": "/assets/main-c5273c21.js",
+              "started": 65,
+              "ended": 128,
+              "body": 2194,
+              "transfer": 2494
+            },
+            {
+              "path": "/assets/estimate-1240308d.js",
+              "started": 151,
+              "ended": 219,
+              "body": 4473,
+              "transfer": 4773
+            }
+          ]
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 222,
+              "ended": 278,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "cards",
+        "elapsed": 468,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 530,
+          "transfer": 830,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 458,
+              "ended": 521,
+              "body": 530,
+              "transfer": 830
+            }
+          ]
+        }
+      },
+      {
+        "name": "detail-primary",
+        "elapsed": 429,
+        "script": {
+          "bytes": 2249,
+          "transfer": 2549,
+          "files": [
+            {
+              "path": "/assets/plan-detail-ab36a7d2.js",
+              "started": 906,
+              "ended": 964,
+              "body": 2249,
+              "transfer": 2549
+            }
+          ]
+        },
+        "business": {
+          "bytes": 889,
+          "transfer": 1189,
+          "files": [
+            {
+              "path": "/api/round-detail",
+              "started": 968,
+              "ended": 1028,
+              "body": 889,
+              "transfer": 1189
+            }
+          ]
+        }
+      },
+      {
+        "name": "cash-primary",
+        "elapsed": 174,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 1123,
+          "transfer": 1423,
+          "files": [
+            {
+              "path": "/api/round-cash",
+              "started": 1327,
+              "ended": 1388,
+              "body": 1123,
+              "transfer": 1423
+            }
+          ]
+        }
+      },
+      {
+        "name": "detail-alt",
+        "elapsed": 122,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 890,
+          "transfer": 1190,
+          "files": [
+            {
+              "path": "/api/round-detail",
+              "started": 1489,
+              "ended": 1552,
+              "body": 890,
+              "transfer": 1190
+            }
+          ]
+        }
+      },
+      {
+        "name": "cash-alt",
+        "elapsed": 145,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 1158,
+          "transfer": 1458,
+          "files": [
+            {
+              "path": "/api/round-cash",
+              "started": 1623,
+              "ended": 1688,
+              "body": 1158,
+              "transfer": 1458
+            }
+          ]
+        }
+      },
+      {
+        "name": "isolation-reopen",
+        "elapsed": 219,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 889,
+          "transfer": 1189,
+          "files": [
+            {
+              "path": "/api/round-detail",
+              "started": 1830,
+              "ended": 1890,
+              "body": 889,
+              "transfer": 1189
+            }
+          ]
+        }
+      },
+      {
+        "name": "recheck",
+        "elapsed": 137,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 824,
+          "transfer": 1124,
+          "files": [
+            {
+              "path": "/api/round-check",
+              "started": 1974,
+              "ended": 2034,
+              "body": 824,
+              "transfer": 1124
+            }
+          ]
+        }
+      },
+      {
+        "name": "alt-change-detail",
+        "elapsed": 139,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 2029,
+          "transfer": 2629,
+          "files": [
+            {
+              "path": "/api/round-detail",
+              "started": 2049,
+              "ended": 2113,
+              "body": 930,
+              "transfer": 1230
+            },
+            {
+              "path": "/api/round-detail",
+              "started": 2119,
+              "ended": 2182,
+              "body": 1099,
+              "transfer": 1399
+            }
+          ]
+        }
+      },
+      {
+        "name": "primary-reverify",
+        "elapsed": 114,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 930,
+          "transfer": 1230,
+          "files": [
+            {
+              "path": "/api/round-detail",
+              "started": 2237,
+              "ended": 2299,
+              "body": 930,
+              "transfer": 1230
+            }
+          ]
+        }
+      },
+      {
+        "name": "agreed-reserve",
+        "elapsed": 306,
+        "script": {
+          "bytes": 1276,
+          "transfer": 1576,
+          "files": [
+            {
+              "path": "/assets/history-02f2959e.js",
+              "started": 2459,
+              "ended": 2527,
+              "body": 1276,
+              "transfer": 1576
+            }
+          ]
+        },
+        "business": {
+          "bytes": 1712,
+          "transfer": 2312,
+          "files": [
+            {
+              "path": "/api/reserve-agreed",
+              "started": 2340,
+              "ended": 2412,
+              "body": 876,
+              "transfer": 1176
+            },
+            {
+              "path": "/api/statement",
+              "started": 2532,
+              "ended": 2590,
+              "body": 836,
+              "transfer": 1136
+            }
+          ]
+        }
+      },
+      {
+        "name": "renew-open",
+        "elapsed": 100,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 406,
+          "transfer": 706,
+          "files": [
+            {
+              "path": "/api/directory",
+              "started": 2645,
+              "ended": 2702,
+              "body": 406,
+              "transfer": 706
+            }
+          ]
+        }
+      },
+      {
+        "name": "renew-cards",
+        "elapsed": 138,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 533,
+          "transfer": 833,
+          "files": [
+            {
+              "path": "/api/round",
+              "started": 2773,
+              "ended": 2835,
+              "body": 533,
+              "transfer": 833
+            }
+          ]
+        }
+      },
+      {
+        "name": "renewed-reserve",
+        "elapsed": 243,
+        "script": {
+          "bytes": 0,
+          "transfer": 0,
+          "files": []
+        },
+        "business": {
+          "bytes": 1643,
+          "transfer": 2243,
+          "files": [
+            {
+              "path": "/api/reserve",
+              "started": 2923,
+              "ended": 2986,
+              "body": 837,
+              "transfer": 1137
+            },
+            {
+              "path": "/api/statement",
+              "started": 2990,
+              "ended": 3045,
+              "body": 806,
+              "transfer": 1106
+            }
+          ]
+        }
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/assets/main-c5273c21.js",
+        "first": "cold-open",
+        "bytes": 2194
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "first": "cold-open",
+        "bytes": 4473
+      },
+      {
+        "path": "/assets/plan-detail-ab36a7d2.js",
+        "first": "detail-primary",
+        "bytes": 2249
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "first": "agreed-reserve",
+        "bytes": 1276
+      }
+    ],
+    "marks": [
+      [
+        "estimate:ready",
+        284.09999999403954
+      ],
+      [
+        "quote:compared",
+        525.3000000119209
+      ],
+      [
+        "plan-detail:stable",
+        1033.5
+      ],
+      [
+        "detail-cash:painted",
+        1391.4000000059605
+      ],
+      [
+        "plan-detail:stable",
+        1554.800000011921
+      ],
+      [
+        "detail-cash:painted",
+        1689.800000011921
+      ],
+      [
+        "plan-detail:stable",
+        1894.2000000178814
+      ],
+      [
+        "plan-detail:stable",
+        2183.7000000178814
+      ],
+      [
+        "plan-detail:stable",
+        2301.7000000178814
+      ],
+      [
+        "history:ready",
+        2594
+      ],
+      [
+        "estimate:ready",
+        2704
+      ],
+      [
+        "quote:compared",
+        2837.4000000059605
+      ],
+      [
+        "history:ready",
+        3047.300000011921
+      ]
+    ],
+    "overflow": false,
+    "cls": 0,
+    "coverage": [
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "functions": 30,
+        "executed": 28
+      },
+      {
+        "path": "/assets/history-02f2959e.js",
+        "functions": 9,
+        "executed": 8
+      },
+      {
+        "path": "/assets/main-c5273c21.js",
+        "functions": 32,
+        "executed": 27
+      },
+      {
+        "path": "/assets/plan-detail-ab36a7d2.js",
+        "functions": 14,
+        "executed": 14
+      }
+    ],
+    "runtime": {
+      "LayoutDuration": 0.160327,
+      "ScriptDuration": 0.041648,
+      "TaskDuration": 1.001191,
+      "JSHeapUsedSize": 6641244
+    }
+  },
+  "cardBudget": {
+    "limit": 17408,
+    "transfer": 8803,
+    "bytes": 7603,
+    "files": [
+      {
+        "path": "/assets/main-c5273c21.js",
+        "transfer": 2494,
+        "body": 2194
+      },
+      {
+        "path": "/assets/estimate-1240308d.js",
+        "transfer": 4773,
+        "body": 4473
+      },
+      {
+        "path": "/api/directory",
+        "transfer": 706,
+        "body": 406
+      },
+      {
+        "path": "/api/round",
+        "transfer": 830,
+        "body": 530
+      }
+    ]
+  },
+  "manifest": {
+    "split": {
+      "mode": "split",
+      "chunks": [
+        {
+          "file": "/assets/main-c5273c21.js",
+          "entry": true,
+          "size": 6224,
+          "brotli": 2194,
+          "modules": [
+            "browser/api.js",
+            "browser/main.js",
+            "browser/widgets.js"
+          ],
+          "dynamic": [
+            "assets/estimate-1240308d.js",
+            "assets/register-9d4f8e32.js",
+            "assets/history-02f2959e.js",
+            "assets/treasury-1660325f.js",
+            "assets/chart-828b43bf.js"
+          ]
+        },
+        {
+          "file": "/assets/estimate-1240308d.js",
+          "entry": false,
+          "size": 15757,
+          "brotli": 4473,
+          "modules": [
+            "browser/cash-panel.js",
+            "browser/estimate.js",
+            "browser/quote-card.js"
+          ],
+          "dynamic": [
+            "assets/plan-detail-ab36a7d2.js"
+          ]
+        },
+        {
+          "file": "/assets/register-9d4f8e32.js",
+          "entry": false,
+          "size": 1466,
+          "brotli": 647,
+          "modules": [
+            "browser/register.js"
+          ],
+          "dynamic": []
+        },
+        {
+          "file": "/assets/history-02f2959e.js",
+          "entry": false,
+          "size": 3746,
+          "brotli": 1276,
+          "modules": [
+            "browser/history.js"
+          ],
+          "dynamic": []
+        },
+        {
+          "file": "/assets/treasury-1660325f.js",
+          "entry": false,
+          "size": 2414,
+          "brotli": 967,
+          "modules": [
+            "browser/treasury.js"
+          ],
+          "dynamic": []
+        },
+        {
+          "file": "/assets/chart-828b43bf.js",
+          "entry": false,
+          "size": 2807,
+          "brotli": 1127,
+          "modules": [
+            "browser/chart.js"
+          ],
+          "dynamic": []
+        },
+        {
+          "file": "/assets/plan-detail-ab36a7d2.js",
+          "entry": false,
+          "size": 6475,
+          "brotli": 2249,
+          "modules": [
+            "browser/detail-cash.js",
+            "browser/plan-detail.js"
+          ],
+          "dynamic": []
+        }
+      ]
+    },
+    "single": {
+      "mode": "single",
+      "chunks": [
+        {
+          "file": "/assets/main-b158b2eb.js",
+          "entry": true,
+          "size": 38599,
+          "brotli": 9814,
+          "modules": [
+            "browser/api.js",
+            "browser/cash-panel.js",
+            "browser/chart.js",
+            "browser/detail-cash.js",
+            "browser/estimate.js",
+            "browser/history.js",
+            "browser/main.js",
+            "browser/plan-detail.js",
+            "browser/quote-card.js",
+            "browser/register.js",
+            "browser/treasury.js",
+            "browser/widgets.js"
+          ],
+          "dynamic": []
+        }
+      ]
+    }
+  }
+}

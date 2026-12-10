@@ -34,3 +34,48 @@ canvas { width: 100%; height: auto; display: block; }
 #status:empty { margin: 0; }
 @media (max-width: 660px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 [data-focus="true"] { background: #d6ebe7; font-weight: 700; }
+
+/* 快速比选：报价卡片与固定明细舞台 */
+.quote-card { display: flex; flex-direction: column; gap: 8px; }
+.quote-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quote-head h3 { margin: 0; }
+.cheaper-badge { background: #177575; color: #fff; border-radius: 999px; padding: 3px 10px;
+  font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.quote-cost { font-size: 1.08rem; font-weight: 700; color: #163b3d; margin: 0; }
+.quote-offset, .quote-tight { margin: 0; }
+.quote-tight { color: #8b331b; font-weight: 600; }
+.quote-meta { font-size: .86rem; margin: 0; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.card-actions button { min-height: 40px; padding: 6px 12px; font-size: .92rem; }
+.detail-open { background: #f0f7f5; color: #17514f; border-color: #4e7470; }
+.detail-open[aria-pressed="true"] { background: #177575; color: #fff; }
+.agree-original { background: #2f6d4f; border-color: #2f6d4f; }
+.card-status { margin: 2px 0 0; font-size: .88rem; min-height: 1.4em; }
+.card-status.ok { color: #1f6b46; font-weight: 600; }
+.card-status.bad { color: #8b331b; font-weight: 600; }
+.card-note .change-line { margin: 2px 0; font-size: .82rem; color: #8b331b; }
+.round-tools { align-items: center; }
+.round-tools button { min-height: 40px; }
+.round-tools p { margin: 0; }
+.detail-stage .stage-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.detail-stage-body { min-height: 240px; }
+.detail-banner { padding: 9px 12px; border-radius: 5px; margin: 0 0 10px; font-size: .92rem; }
+.detail-banner.ok { background: #e4f2ea; color: #1f6b46; border: 1px solid #b9d8c6; }
+.detail-banner.bad { background: #fbeae4; color: #8b331b; border: 1px solid #e0b3a4; }
+.change-list { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.change-list li { font-size: .88rem; }
+.table-scroll { max-height: 52vh; overflow: auto; border: 1px solid #d3e2e0; border-radius: 5px; }
+.detail-table { margin: 0; }
+.detail-table th, .detail-table td { white-space: nowrap; }
+.detail-cash-form { margin-top: 14px; border-top: 1px dashed #baccc9; padding-top: 12px; }
+.detail-cash-form h4 { margin: 0; }
+.detail-cash-case h4 { margin-bottom: 6px; }
+@media (max-width: 560px) {
+  .pair[data-compared] { grid-template-columns: minmax(0, 1fr); }
+  .quote-card { padding: 13px; }
+  .detail-stage-body { min-height: 200px; }
+  .table-scroll { max-height: 46vh; }
+  main, #status { width: calc(100% - 24px); }
+  .banner { padding: 10px 12px; }
+}
+

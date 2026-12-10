@@ -1,8 +1,20 @@
 import { chromium } from 'playwright-core';
+import { existsSync } from 'node:fs';
 import { covered, locations, resources, shiftScore } from './timing.js';
 
+function chromiumPath() {
+  if (process.env.CHROMIUM_PATH && existsSync(process.env.CHROMIUM_PATH)) return process.env.CHROMIUM_PATH;
+  const candidates = [
+    '/ms-playwright/chromium-1194/chrome-linux/chrome',
+    '/ms-playwright/chromium-1194/chrome-linux/headless_shell',
+  ];
+  const found = candidates.find(path => existsSync(path));
+  if (found) return found;
+  return chromium.executablePath();
+}
+
 function observeDocument() {
-  performance.setResourceTimingBufferSize(600);
+  performance.setResourceTimingBufferSize(1000);
   window.shifts = [];
   new PerformanceObserver(list => {
     for (const entry of list.getEntries()) {
@@ -14,7 +26,7 @@ function observeDocument() {
 export function browser() {
   return chromium.launch({
     headless: true,
-    executablePath: process.env.CHROMIUM_PATH ?? chromium.executablePath(),
+    executablePath: chromiumPath(),
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking'],
   });
 }
